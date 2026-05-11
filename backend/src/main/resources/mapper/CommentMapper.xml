@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.learningplatform.mapper.CommentMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.learningplatform.entity.Comment">
+        <id column="id" property="id"/>
+        <result column="resource_id" property="resourceId"/>
+        <result column="user_id" property="userId"/>
+        <result column="content" property="content"/>
+        <result column="score" property="score"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <resultMap id="CommentWithUserResultMap" type="com.example.learningplatform.vo.CommentVO">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="username" property="username"/>
+        <result column="nickname" property="nickname"/>
+        <result column="avatar" property="avatar"/>
+        <result column="content" property="content"/>
+        <result column="score" property="score"/>
+        <result column="parent_id" property="parentId"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectByResourceId" resultMap="BaseResultMap">
+        SELECT * FROM comment WHERE resource_id = #{resourceId} ORDER BY create_time DESC LIMIT #{page}, #{size}
+    </select>
+
+    <select id="selectCommentsWithUserByResourceId" resultMap="CommentWithUserResultMap">
+        SELECT c.id, c.user_id, u.username, u.nickname, u.avatar, c.content, c.score, c.parent_id, c.create_time
+        FROM comment c
+        LEFT JOIN user u ON c.user_id = u.id
+        WHERE c.resource_id = #{resourceId} AND c.status = 'published' AND c.parent_id = 0
+        ORDER BY c.create_time DESC
+        LIMIT #{page}, #{size}
+    </select>
+    
+    <select id="selectRepliesByParentId" resultMap="CommentWithUserResultMap">
+        SELECT c.id, c.user_id, u.username, u.nickname, u.avatar, c.content, c.score, c.parent_id, c.create_time
+        FROM comment c
+        LEFT JOIN user u ON c.user_id = u.id
+        WHERE c.parent_id = #{parentId} AND c.status = 'published'
+        ORDER BY c.create_time ASC
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM comment WHERE user_id = #{userId} ORDER BY create_time DESC LIMIT #{page}, #{size}
+    </select>
+
+    <select id="selectAverageScoreByResourceId" resultType="java.lang.Double">
+        SELECT AVG(score) FROM comment WHERE resource_id = #{resourceId}
+    </select>
+
+    <select id="selectCommentCountByResourceId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM comment WHERE resource_id = #{resourceId}
+    </select>
+
+</mapper>

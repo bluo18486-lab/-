@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.learningplatform.mapper.FavoriteMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.learningplatform.entity.Favorite">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="resource_id" property="resourceId"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectByResourceIdAndUserId" resultMap="BaseResultMap">
+        SELECT * FROM collection WHERE resource_id = #{resourceId} AND user_id = #{userId} LIMIT 1
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT * FROM collection WHERE user_id = #{userId} ORDER BY create_time DESC LIMIT #{page}, #{size}
+    </select>
+
+    <select id="selectCountByResourceId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM collection WHERE resource_id = #{resourceId}
+    </select>
+
+</mapper>

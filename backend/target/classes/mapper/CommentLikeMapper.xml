@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.learningplatform.mapper.CommentLikeMapper">
+
+    <resultMap id="BaseResultMap" type="com.example.learningplatform.entity.CommentLike">
+        <id column="id" property="id"/>
+        <result column="comment_id" property="commentId"/>
+        <result column="user_id" property="userId"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectByCommentIdAndUserId" resultMap="BaseResultMap">
+        SELECT * FROM comment_like WHERE comment_id = #{commentId} AND user_id = #{userId} LIMIT 1
+    </select>
+
+    <select id="selectCountByCommentId" resultType="java.lang.Integer">
+        SELECT COUNT(*) FROM comment_like WHERE comment_id = #{commentId}
+    </select>
+
+</mapper>

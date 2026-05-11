@@ -1,0 +1,1 @@
+import{r as o}from"./request.405579db.js";function r(e=10){return o({url:"/recommendations/with-reason",method:"get",params:{limit:e}})}function a(e=10){return o({url:"/recommendations/hot",method:"get",params:{limit:e}})}function n(e=10){return o({url:"/recommendations/collaborative",method:"get",params:{limit:e}})}export{a,n as b,r as g};
